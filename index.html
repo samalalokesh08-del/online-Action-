@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18"><title>Six & Sold — IPL Auction Cricket</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">S&amp;S</span><span><b>SIX &amp; SOLD</b><small>IPL AUCTION CRICKET</small></span></a><span id="connection-pill" class="pill muted">Not connected</span></header>
+<main>
+<section id="setup-screen" class="screen active">
+  <div class="hero"><p class="eyebrow">BUILD YOUR FRANCHISE. WIN THE INNINGS.</p><h1>THE IPL<br><em>AUCTION ARENA</em></h1><p>Join a private room, bid for batting stars, then score the highest total in a two-over cricket challenge.</p></div>
+  <div class="panel setup-panel">
+    <h2>Connect to multiplayer</h2><p class="muted">Add your Supabase project URL and anon key in <code>js/config.js</code> before hosting.</p>
+    <label>Display name<input id="player-name" maxlength="18" placeholder="Your name"></label>
+    <label>Select IPL franchise<select id="team-select"></select></label>
+    <div class="actions"><button id="create-room" class="btn primary">Create room</button><div class="join-row"><input id="room-code-input" maxlength="6" placeholder="ROOM CODE"><button id="join-room" class="btn secondary">Join room</button></div></div>
+    <p id="setup-message" class="message"></p>
+  </div>
+  <div class="team-strip" id="team-strip"></div>
+</section>
+<section id="lobby-screen" class="screen">
+  <div class="section-head"><div><p class="eyebrow">PRIVATE MULTIPLAYER ROOM</p><h2>Room <span id="room-code-label"></span></h2></div><button id="leave-room" class="btn ghost">Leave room</button></div>
+  <div class="panel"><div class="lobby-top"><div><span class="muted">ROOM CODE</span><strong id="room-code-big">------</strong></div><button id="copy-code" class="btn secondary">Copy code</button></div><h3>Franchises in this room</h3><div id="lobby-players" class="lobby-grid"></div><p class="muted small">Each person must select a different franchise. The room creator is the auction host.</p><button id="start-auction" class="btn primary wide" disabled>Start live auction</button><button id="play-match" class="btn secondary wide" hidden>Play my 2-over match</button><p id="lobby-message" class="message"></p></div>
+</section>
+<section id="auction-screen" class="screen">
+  <div class="section-head"><div><p class="eyebrow">LIVE BIDDING · BATTERS ONLY</p><h2>Player auction</h2></div><div class="pill live" id="lot-label">LOT 1</div></div>
+  <div class="auction-layout"><div class="panel player-panel"><div class="player-portrait" id="player-portrait">VK</div><div class="player-details"><span class="pill" id="player-role">BATTER</span><h2 id="player-name">Player name</h2><div class="stars" id="player-stars">★★★★★</div><p id="player-meta" class="muted">Right-hand batter</p><div class="rating-grid"><div><b id="power-value">90</b><span>POWER</span></div><div><b id="timing-value">90</b><span>TIMING</span></div><div><b id="finish-value">90</b><span>FINISH</span></div></div></div></div>
+  <div class="panel bid-panel"><div class="bid-number"><span class="muted">CURRENT BID</span><strong id="current-bid">₹2 Cr</strong></div><div class="bid-number"><span class="muted">HIGHEST BIDDER</span><strong id="highest-bidder">No bids</strong></div><div class="timer"><div id="timer-bar"></div></div><p id="auction-status" class="message">Waiting for bids…</p><div class="actions"><button class="btn primary" data-bid="1">Bid +₹1 Cr</button><button class="btn secondary" data-bid="2">Bid +₹2 Cr</button><button id="pass-bid" class="btn ghost">Pass</button></div></div></div>
+  <div class="panel"><div class="section-head compact"><h3>Room squads &amp; purse</h3><span class="muted small">₹60 Cr per franchise · 5 players max</span></div><div id="auction-squads" class="squad-grid"></div><div id="auction-feed" class="feed"></div></div>
+</section>
+<section id="match-screen" class="screen">
+  <div class="section-head"><div><p class="eyebrow">YOUR TWO-OVER CHALLENGE</p><h2 id="match-team-title">Your innings</h2></div><div class="score-chip"><b id="live-score">0/0</b><span id="live-overs">0.0 / 2.0</span></div></div>
+  <div class="panel match-panel"><canvas id="cricket-canvas" width="900" height="470" aria-label="Cricket batting game"></canvas><div class="match-controls"><p id="match-commentary">Tap SWING when the ball reaches the batting crease.</p><button id="swing-button" class="btn swing">SWING</button></div><div class="ball-row" id="ball-row"></div></div>
+  <p class="muted small">12 legal deliveries · 3 wickets · Your purchased batters determine power and timing. Bowling is controlled by the game.</p>
+</section>
+<section id="results-screen" class="screen">
+  <div class="hero result-hero"><p class="eyebrow">ROOM RESULTS</p><h1 id="result-title">FINAL SCORES</h1><p>Highest score wins the room.</p></div><div class="panel"><div id="results-list" class="results-list"></div><button id="back-lobby" class="btn primary wide">Back to room</button></div>
+</section>
+</main>
+<footer>Fan-made cricket game concept. Not affiliated with or endorsed by the IPL or its franchises.</footer>
+<script src="js/config.js"></script><script src="js/data.js"></script><script src="js/multiplayer.js"></script><script src="js/game.js"></script>
+</body></html>

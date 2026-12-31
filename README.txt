@@ -1,0 +1,1 @@
+Place licensed player portrait image files in this folder when you have permission to use them. Update the player data in js/data.js to reference those images. The current prototype uses initials placeholders and does not bundle copyrighted player photos or official franchise logos.
